@@ -1,9 +1,3 @@
-/* =========================================================
-   data.js – ALL the editable content for the dynamic sections.
-   Change these arrays and the page updates automatically.
-   ========================================================= */
-
-// Words cycled by the typing effect in the hero
 const ROLES = [
   "Cloud Computing Student",
   "Aspiring Cloud Engineer",
@@ -11,9 +5,6 @@ const ROLES = [
   "Problem Solver"
 ];
 
-// Module grades as TU Dublin alpha grades (A1, B2, C3, PS ...).
-// Use grade: null for modules still in progress. "PS" (pass) is not counted in the GPA.
-// sample: true marks example modules (real module names not available – the year GPA is real).
 const MODULES = [
   // ---- Year 1 (2023–24) – sample modules, real GPA 2.6 ----
   { year: 1, code: "", name: "Computer Programming 1",          credits: 10, grade: "B3", sample: true },
