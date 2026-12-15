@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CA2 – Bootstrap Components &amp; Dynamic Features</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { font-family: system-ui, sans-serif; line-height: 1.6; }
+    h2 { color: #0f766e; margin-top: 2.5rem; }
+    td:first-child { font-weight: 600; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <main class="container py-5" style="max-width: 960px;">
+    <h1 class="mb-1">Data Visualisation CA2 – Portfolio Website</h1>
+    <p class="text-secondary">Artur Maksimenkov · Cloud Computing, TU Dublin · Student number: X00000000 · Full-time</p>
+
+    <h2>1. Hosted website URL</h2>
+    <p class="fs-5"><a href="https://arturmaksimenkov.github.io/portfolio/">https://arturmaksimenkov.github.io/portfolio/</a></p>
+    <p class="small text-secondary">Hosted on GitHub Pages. Source code: <a href="https://github.com/ArturMaksimenkov/portfolio">github.com/ArturMaksimenkov/portfolio</a></p>
+
+    <h2>2. Bootstrap components used</h2>
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead><tr><th>Component</th><th>Where</th><th>Purpose / UX reason</th></tr></thead>
+        <tbody>
+          <tr><td>Grid system (container, row, col)</td><td>Every section</td><td>Responsive layouts that reflow from 1 column on mobile to 2–4 on desktop.</td></tr>
+          <tr><td>Navbar + Collapse</td><td>Top of page</td><td>Fixed navigation that collapses into a hamburger menu on small screens.</td></tr>
+          <tr><td>Scrollspy</td><td>Navbar</td><td>Highlights the current section so users always know where they are.</td></tr>
+          <tr><td>Modal (×2)</td><td>"Contact info" button; project "View details"</td><td>Contact modal required by brief; project modal shows details without leaving the page.</td></tr>
+          <tr><td>Cards</td><td>Education, Projects, Experience, Hobbies, Contact form</td><td>Groups related content into scannable blocks.</td></tr>
+          <tr><td>Accordion</td><td>Education – grades by year</td><td>Progressive disclosure: hides older years so the section isn't overwhelming.</td></tr>
+          <tr><td>Tables (responsive)</td><td>Module grades</td><td>Clear tabular data; scrolls horizontally on narrow screens.</td></tr>
+          <tr><td>Progress bars</td><td>Grade bars, skill bars</td><td>Visualises grades and skill levels at a glance.</td></tr>
+          <tr><td>Nav pills + Tab content</td><td>Skills</td><td>Splits skills into Technical / Design / Soft without a long list.</td></tr>
+          <tr><td>Carousel</td><td>Achievements</td><td>Shows several achievements in a compact space.</td></tr>
+          <tr><td>Badges</td><td>Dates, tech stack, grade bands</td><td>Short labels that are quick to scan.</td></tr>
+          <tr><td>List group</td><td>About "quick facts", contact modal</td><td>Neat key–value lists.</td></tr>
+          <tr><td>Button group</td><td>Project filters</td><td>Groups related filter options together.</td></tr>
+          <tr><td>Forms + input group + form switch + validation styles</td><td>Contact form, project search, "Sort by grade"</td><td>Accessible labelled inputs with clear error feedback.</td></tr>
+          <tr><td>Tooltips</td><td>Social icons, theme button</td><td>Explain icon-only buttons.</td></tr>
+          <tr><td>Toasts</td><td>Form submit, copy buttons</td><td>Non-blocking feedback that an action worked.</td></tr>
+          <tr><td>Close button, utilities (spacing, flex, display, colour mode)</td><td>Throughout</td><td>Consistent spacing and responsive show/hide.</td></tr>
+          <tr><td>Colour modes (<code>data-bs-theme</code>)</td><td>Whole page</td><td>Built-in dark mode support, switched by my own JS.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>3. JavaScript / dynamic features (my own code)</h2>
+    <p class="small text-secondary">All in <code>js/script.js</code>; editable content lives in <code>js/data.js</code>.</p>
+    <ol>
+      <li><strong>Dynamic projects section</strong> – project cards are generated from a JavaScript array. Users can filter by year (2nd/3rd/4th), search live by name or technology, and see a live result count. "View details" fills a modal with that project's data.</li>
+      <li><strong>Dynamic education grades</strong> – the accordion and tables are built from module data. JavaScript calculates credit-weighted averages per year and overall, assigns the degree classification (First, 2.1, 2.2, Pass) and can re-sort modules by grade with a toggle.</li>
+      <li><strong>Dark / light theme toggle</strong> – respects the user's system preference and remembers their choice with <code>localStorage</code>.</li>
+      <li><strong>Typing effect</strong> in the hero that cycles through my roles.</li>
+      <li><strong>Scroll features</strong> – reading progress bar, navbar that becomes solid on scroll, back-to-top button, mobile menu closes after a link is tapped.</li>
+      <li><strong>Reveal-on-scroll animations and animated counters</strong> using <code>IntersectionObserver</code>.</li>
+      <li><strong>Animated skill bars</strong> generated from data and filled when scrolled into view or when a tab is opened.</li>
+      <li><strong>Contact form</strong> – custom validation on blur and submit, live character counter with warning near the limit, then opens the visitor's email app with the message filled in, confirmed with a toast.</li>
+      <li><strong>Copy to clipboard</strong> buttons in the contact modal with toast feedback.</li>
+    </ol>
+
+    <h2>4. UX &amp; design decisions</h2>
+    <ul>
+      <li>Consistent visual hierarchy: numbered section headings, one accent colour, two typefaces (Space Grotesk headings, Inter body).</li>
+      <li>Mobile-first and tested on phone, tablet and desktop widths.</li>
+      <li>Accessibility: skip link, semantic HTML, alt text, ARIA labels on icon buttons, visible focus outline, sufficient colour contrast, and animations turned off for users with "reduce motion" enabled.</li>
+      <li>Progressive disclosure (accordion, tabs, modals) to keep the page short and scannable.</li>
+      <li>Clear calls to action in the hero ("View my work", "Get in touch") and feedback for every action (toasts, validation messages).</li>
+      <li>Hobbies placed at the end of the page as recommended.</li>
+    </ul>
+  </main>
+</body>
+</html>

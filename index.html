@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio of Artur Maksimenkov – Cloud Computing student at TU Dublin.">
+  <title>Artur Maksimenkov | Portfolio</title>
+  <meta name="claude:search" content="A one-page student portfolio website built with Bootstrap, like an online CV. Visitors scroll through a hero, about, education grades, filterable projects, experience timeline, skills, contact form and hobbies. Teal and navy design with a dark mode toggle.">
+
+  <!-- Bootstrap 5 + Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <!-- My styles -->
+  <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="90" tabindex="0">
+
+  <!-- Accessibility: lets keyboard users jump past the nav -->
+  <a class="visually-hidden-focusable skip-link" href="#main">Skip to main content</a>
+
+  <!-- JS feature: reading progress bar -->
+  <div id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav id="mainNav" class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand brand-mark" href="#home" aria-label="Back to top">AM<span>.</span></a>
+
+      <div class="d-flex align-items-center gap-2 order-lg-last">
+        <button id="themeToggle" class="btn btn-icon" type="button" aria-label="Toggle dark mode"
+                data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Toggle light / dark">
+          <i class="bi bi-moon-stars"></i>
+        </button>
+        <button class="btn btn-accent btn-sm d-none d-sm-inline-block" data-bs-toggle="modal" data-bs-target="#contactModal">
+          <i class="bi bi-person-lines-fill me-1"></i> Contact info
+        </button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks"
+                aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse" id="navLinks">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="#hobbies">Hobbies</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <!-- ============ 1. HERO ============ -->
+    <header id="home" class="hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7 order-2 order-lg-1 text-center text-lg-start">
+            <p class="eyebrow">Hello, I'm</p>
+            <h1 class="display-3 fw-bold mb-2">Artur Maksimenkov</h1>
+            <p class="lead hero-role mb-3">
+              <span id="typedRole" aria-live="polite">Cloud Computing Student</span><span class="caret" aria-hidden="true"></span>
+            </p>
+            <p class="hero-sub mb-4">
+              Final-year <strong>Cloud Computing</strong> student at TU Dublin who enjoys building
+              reliable cloud solutions and clean, easy-to-use websites.
+            </p>
+            <div class="d-flex flex-wrap gap-2 justify-content-center justify-content-lg-start mb-4">
+              <a href="#projects" class="btn btn-accent btn-lg"><i class="bi bi-grid-3x3-gap me-2"></i>View my work</a>
+              <button class="btn btn-outline-accent btn-lg" data-bs-toggle="modal" data-bs-target="#contactModal">
+                <i class="bi bi-chat-dots me-2"></i>Get in touch
+              </button>
+            </div>
+            <div class="hero-social d-flex gap-3 justify-content-center justify-content-lg-start">
+              <a href="https://github.com/ArturMaksimenkov" target="_blank" rel="noopener" aria-label="GitHub"
+                 data-bs-toggle="tooltip" data-bs-title="GitHub"><i class="bi bi-github"></i></a>
+              <a href="https://www.linkedin.com/in/artur-andreyevich-1714942b2/" target="_blank" rel="noopener" aria-label="LinkedIn"
+                 data-bs-toggle="tooltip" data-bs-title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+              <a href="mailto:artur.andreyevich.m@gmail.com" aria-label="Email"
+                 data-bs-toggle="tooltip" data-bs-title="Email me"><i class="bi bi-envelope-fill"></i></a>
+            </div>
+          </div>
+          <div class="col-lg-5 order-1 order-lg-2 text-center">
+            <div class="hero-photo-wrap">
+              <picture><source srcset="img/profile.webp" type="image/webp"><img src="img/profile.jpg" alt="Portrait of Artur Maksimenkov" class="hero-photo" width="340" height="340"></picture>
+              <span class="status-pill"><span class="dot"></span> Open to graduate roles</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About section"><i class="bi bi-chevron-down"></i></a>
+    </header>
+
+    <!-- ============ 2. ABOUT ============ -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-num">01</span>
+          <h2>About me</h2>
+        </div>
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-7 reveal">
+            <p class="fs-5">I'm Artur, a final-year Cloud Computing student at TU Dublin, based in Dublin.</p>
+            <p>I like understanding how things work behind the scenes, from cloud infrastructure to the websites people use
+              every day, and I enjoy turning that into solutions that are reliable and simple to use. I'm fluent in
+              Russian and English, and I'm looking for a graduate role in cloud or web development from September 2027.</p>
+            <p>Away from the screen I love travelling, trekking and airsoft. They keep me active, push me out of my
+              comfort zone, and airsoft in particular has taught me a lot about teamwork and quick decision-making.</p>
+            <a href="#contact" class="link-arrow">Let's work together <i class="bi bi-arrow-right"></i></a>
+          </div>
+          <div class="col-lg-5 reveal">
+            <ul class="list-group list-group-flush facts">
+              <li class="list-group-item"><i class="bi bi-geo-alt"></i><span>Location</span><strong>Dublin, Ireland</strong></li>
+              <li class="list-group-item"><i class="bi bi-mortarboard"></i><span>Studying</span><strong>Cloud Computing, TU Dublin</strong></li>
+              <li class="list-group-item"><i class="bi bi-translate"></i><span>Languages</span><strong>Russian, English</strong></li>
+              <li class="list-group-item"><i class="bi bi-calendar-check"></i><span>Graduating</span><strong>September 2027</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- JS feature: counters animate when scrolled into view -->
+        <div class="row g-3 mt-4 text-center stats">
+          <div class="col-6 col-md-3"><div class="stat reveal"><span class="counter" data-target="6">0</span><small>Projects built</small></div></div>
+          <div class="col-6 col-md-3"><div class="stat reveal"><span class="counter" data-target="20">0</span><small>Modules passed</small></div></div>
+          <div class="col-6 col-md-3"><div class="stat reveal"><span class="counter" data-target="180">0</span><small>Credits earned</small></div></div>
+          <div class="col-6 col-md-3"><div class="stat reveal"><span class="counter" data-target="20">0</span><small>Technologies</small></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. EDUCATION ============ -->
+    <section id="education" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-num">02</span>
+          <h2>Education</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-4 reveal">
+            <div class="card edu-card h-100">
+              <div class="card-body">
+                <span class="badge text-bg-accent mb-3">2023 – 2027</span>
+                <h3 class="h5">BSc (Hons) in Cloud Computing</h3>
+                <p class="text-body-secondary mb-3">Technological University Dublin (TU Dublin)</p>
+                <!-- These numbers are calculated by JavaScript from the grades data -->
+                <div class="avg-box">
+                  <div>
+                    <span class="avg-label">GPA (out of 4.0)</span>
+                    <span id="overallAvg" class="avg-value">–</span>
+                  </div>
+                  <span id="overallClass" class="badge rounded-pill">–</span>
+                </div>
+                <p class="small text-body-secondary mt-3 mb-0">* Year 1 and 2 GPAs are my real results. The module names and grades
+                  shown for those years are examples, as I couldn't find my full transcripts.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-8 reveal">
+            <!-- JS feature: accordion + grade tables generated from js/data.js -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+              <h3 class="h6 mb-0">Module grades by year</h3>
+              <div class="form-check form-switch mb-0">
+                <input class="form-check-input" type="checkbox" role="switch" id="sortGrades">
+                <label class="form-check-label small" for="sortGrades">Sort by grade</label>
+              </div>
+            </div>
+            <div class="accordion" id="gradesAccordion"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. PROJECTS ============ -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-num">03</span>
+          <h2>Projects</h2>
+        </div>
+
+        <!-- JS feature: filter + live search over project data -->
+        <div class="d-flex flex-column flex-md-row gap-3 justify-content-between align-items-md-center mb-4 reveal">
+          <div class="btn-group flex-wrap" role="group" aria-label="Filter projects by year" id="projectFilters">
+            <button type="button" class="btn btn-filter active" data-filter="all">All</button>
+            <button type="button" class="btn btn-filter" data-filter="2">2nd Year</button>
+            <button type="button" class="btn btn-filter" data-filter="3">3rd Year</button>
+            <button type="button" class="btn btn-filter" data-filter="4">4th Year</button>
+          </div>
+          <div class="input-group search-box">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input type="search" id="projectSearch" class="form-control" placeholder="Search by name or tech…" aria-label="Search projects">
+          </div>
+        </div>
+
+        <p id="projectCount" class="small text-body-secondary" aria-live="polite"></p>
+        <div class="row g-4" id="projectGrid"></div>
+        <p id="noProjects" class="text-center text-body-secondary py-5 d-none">No projects match that search. Try another keyword.</p>
+      </div>
+    </section>
+
+    <!-- ============ 5. EXPERIENCE ============ -->
+    <section id="experience" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-num">04</span>
+          <h2>Work placement &amp; experience</h2>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="card">
+              <div class="card-body">
+                <div class="d-flex flex-wrap justify-content-between gap-2 mb-2">
+                  <h3 class="h5 mb-0">IT Work Placement – APM Team</h3>
+                  <span class="badge text-bg-accent">3rd year placement</span>
+                </div>
+                <p class="company">Tallaght University Hospital (TUH) · Dublin <span class="badge text-bg-secondary ms-1">Work placement</span></p>
+                <ul class="mb-3">
+                  <li>Diagnosed and fixed faulty machines and hardware used by hospital staff.</li>
+                  <li>Investigated and resolved software and program issues reported across departments.</li>
+                  <li>Worked as part of the APM team in a busy healthcare setting where systems need to be reliable.</li>
+                </ul>
+                <div class="d-flex flex-wrap gap-1">
+                  <span class="badge tech">Troubleshooting</span><span class="badge tech">Hardware support</span><span class="badge tech">Software support</span><span class="badge tech">Teamwork</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. SKILLS & ACHIEVEMENTS ============ -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-num">05</span>
+          <h2>Skills &amp; achievements</h2>
+        </div>
+
+        <div class="row g-5">
+          <div class="col-lg-7 reveal">
+            <ul class="nav nav-pills mb-4 flex-wrap" id="skillTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="cloud-tab" data-bs-toggle="pill" data-bs-target="#cloud" type="button" role="tab" aria-controls="cloud" aria-selected="true">Cloud &amp; DevOps</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="code-tab" data-bs-toggle="pill" data-bs-target="#code" type="button" role="tab" aria-controls="code" aria-selected="false">Programming &amp; data</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="network-tab" data-bs-toggle="pill" data-bs-target="#network" type="button" role="tab" aria-controls="network" aria-selected="false">Networking &amp; systems</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="soft-tab" data-bs-toggle="pill" data-bs-target="#soft" type="button" role="tab" aria-controls="soft" aria-selected="false">Soft skills</button>
+              </li>
+            </ul>
+            <!-- Skill bars are generated from js/data.js and animate when visible -->
+            <div class="tab-content">
+              <div class="tab-pane fade show active" id="cloud" role="tabpanel" aria-labelledby="cloud-tab" data-skill-group="cloud"></div>
+              <div class="tab-pane fade" id="code" role="tabpanel" aria-labelledby="code-tab" data-skill-group="code"></div>
+              <div class="tab-pane fade" id="network" role="tabpanel" aria-labelledby="network-tab" data-skill-group="network"></div>
+              <div class="tab-pane fade" id="soft" role="tabpanel" aria-labelledby="soft-tab" data-skill-group="soft"></div>
+            </div>
+          </div>
+
+          <div class="col-lg-5 reveal">
+            <h3 class="h6 text-uppercase small-caps mb-3">Achievements</h3>
+            <div id="achievementCarousel" class="carousel slide achievement-carousel" data-bs-ride="carousel" data-bs-interval="5000">
+              <div class="carousel-indicators">
+                <button type="button" data-bs-target="#achievementCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Achievement 1"></button>
+                <button type="button" data-bs-target="#achievementCarousel" data-bs-slide-to="1" aria-label="Achievement 2"></button>
+              </div>
+              <div class="carousel-inner">
+                <div class="carousel-item active">
+                  <div class="achievement"><i class="bi bi-patch-check"></i><h4>Microsoft Azure certification</h4><p>Certified in Microsoft Azure cloud fundamentals.</p></div>
+                </div>
+                <div class="carousel-item">
+                  <div class="achievement"><i class="bi bi-hospital"></i><h4>Placement at TUH</h4><p>Completed my 3rd-year work placement in the hospital's APM team.</p></div>
+                </div>
+              </div>
+              <button class="carousel-control-prev" type="button" data-bs-target="#achievementCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span><span class="visually-hidden">Previous</span>
+              </button>
+              <button class="carousel-control-next" type="button" data-bs-target="#achievementCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span><span class="visually-hidden">Next</span>
+              </button>
+            </div>
+
+            <h3 class="h6 text-uppercase small-caps mt-4 mb-2">Tools I use</h3>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="badge tech">VS Code</span><span class="badge tech">GitHub</span><span class="badge tech">Azure Portal</span>
+              <span class="badge tech">Linux terminal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. CONTACT ============ -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-num">06</span>
+          <h2>Contact me</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-5 reveal">
+            <p class="mb-4">I'm currently looking for graduate roles in front-end development and UX. The fastest way to reach me is email – I usually reply within a day.</p>
+            <div class="contact-list">
+              <a class="contact-item" href="mailto:artur.andreyevich.m@gmail.com"><i class="bi bi-envelope"></i><div><span>Email</span><strong>artur.andreyevich.m@gmail.com</strong></div></a>
+                            <a class="contact-item" href="https://www.linkedin.com/in/artur-andreyevich-1714942b2/" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i><div><span>LinkedIn</span><strong>linkedin.com/in/artur-andreyevich</strong></div></a>
+              <a class="contact-item" href="https://github.com/ArturMaksimenkov" target="_blank" rel="noopener"><i class="bi bi-github"></i><div><span>GitHub</span><strong>github.com/ArturMaksimenkov</strong></div></a>
+              <div class="contact-item"><i class="bi bi-geo-alt"></i><div><span>Location</span><strong>Dublin, Ireland</strong></div></div>
+            </div>
+          </div>
+
+          <div class="col-lg-7 reveal">
+            <!-- JS feature: custom validation, live character counter, builds an email -->
+            <form id="contactForm" class="card form-card" novalidate>
+              <div class="card-body p-4">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="cfName" class="form-label">Your name</label>
+                    <input type="text" class="form-control" id="cfName" required minlength="2" autocomplete="name">
+                    <div class="invalid-feedback">Please enter your name.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="cfEmail" class="form-label">Email address</label>
+                    <input type="email" class="form-control" id="cfEmail" required autocomplete="email">
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                  </div>
+                  <div class="col-12">
+                    <label for="cfReason" class="form-label">Reason for getting in touch</label>
+                    <select id="cfReason" class="form-select" required>
+                      <option value="">Choose one…</option>
+                      <option>Job opportunity</option>
+                      <option>Freelance project</option>
+                      <option>Just saying hi</option>
+                    </select>
+                    <div class="invalid-feedback">Please choose a reason.</div>
+                  </div>
+                  <div class="col-12">
+                    <label for="cfMessage" class="form-label">Message</label>
+                    <textarea id="cfMessage" class="form-control" rows="5" required minlength="20" maxlength="500"></textarea>
+                    <div class="d-flex justify-content-between">
+                      <div class="invalid-feedback">Message should be at least 20 characters.</div>
+                      <small id="charCount" class="ms-auto text-body-secondary">0 / 500</small>
+                    </div>
+                  </div>
+                  <div class="col-12 d-grid d-sm-flex justify-content-sm-end">
+                    <button type="submit" class="btn btn-accent btn-lg"><i class="bi bi-send me-2"></i>Send message</button>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 8. HOBBIES & INTERESTS ============ -->
+    <section id="hobbies" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-num">07</span>
+          <h2>Hobbies &amp; interests</h2>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4 reveal"><div class="card hobby-card h-100"><div class="card-body"><i class="bi bi-airplane"></i><h3 class="h6">Travelling</h3><p class="small mb-0">Exploring new countries, cultures and food whenever I get the chance.</p></div></div></div>
+          <div class="col-md-4 reveal"><div class="card hobby-card h-100"><div class="card-body"><i class="bi bi-signpost-split"></i><h3 class="h6">Trekking</h3><p class="small mb-0">Long hikes and mountain trails – the best way to clear my head.</p></div></div></div>
+          <div class="col-md-4 reveal"><div class="card hobby-card h-100"><div class="card-body"><i class="bi bi-bullseye"></i><h3 class="h6">Airsoft</h3><p class="small mb-0">Team games that are all about tactics, communication and quick thinking.</p></div></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+      <div>
+        <p class="mb-1">&copy; <span id="year"></span> Artur Maksimenkov. Built with Bootstrap 5.</p>
+        <p class="small text-body-secondary mb-0 footer-note">Note: some details I couldn't find, so I've used examples to keep the site
+          complete: the Year 1 and 2 module names and grades (the yearly GPAs are real), the projects marked
+          "Example project", the tools listed for my projects,
+          and the skill levels, which are my own estimates.</p>
+      </div>
+      <div class="d-flex gap-3">
+        <a href="https://github.com/ArturMaksimenkov" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+        <a href="https://www.linkedin.com/in/artur-andreyevich-1714942b2/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        <a href="mailto:artur.andreyevich.m@gmail.com" aria-label="Email"><i class="bi bi-envelope-fill"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back-to-top button (JS shows it after scrolling) -->
+  <a href="#home" id="backToTop" class="btn btn-accent" aria-label="Back to top"><i class="bi bi-arrow-up"></i></a>
+
+  <!-- ============ CONTACT MODAL (required by brief) ============ -->
+  <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="contactModalLabel"><i class="bi bi-person-lines-fill me-2"></i>Contact information</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span><i class="bi bi-envelope me-2"></i><span id="modalEmail">artur.andreyevich.m@gmail.com</span></span>
+              <!-- JS feature: copy to clipboard -->
+              <button class="btn btn-sm btn-outline-accent copy-btn" data-copy="artur.andreyevich.m@gmail.com"><i class="bi bi-clipboard"></i> Copy</button>
+            </li>
+            <li class="list-group-item"><i class="bi bi-linkedin me-2"></i><a href="https://www.linkedin.com/in/artur-andreyevich-1714942b2/" target="_blank" rel="noopener">linkedin.com/in/artur-andreyevich</a></li>
+            <li class="list-group-item"><i class="bi bi-github me-2"></i><a href="https://github.com/ArturMaksimenkov" target="_blank" rel="noopener">github.com/ArturMaksimenkov</a></li>
+            <li class="list-group-item"><i class="bi bi-geo-alt me-2"></i>Dublin, Ireland</li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="modalToForm" class="btn btn-accent">Send a message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ PROJECT DETAIL MODAL (filled by JS) ============ -->
+  <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="projectModalLabel">Project</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="projectModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ TOAST (feedback messages) ============ -->
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+    <div id="feedbackToast" class="toast align-items-center border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMessage">Done!</div>
+        <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
