@@ -1,18 +1,3 @@
-/* =========================================================
-   script.js – my own JavaScript features (not Bootstrap's)
-   1. Dark / light theme toggle (remembered with localStorage)
-   2. Typing effect in the hero
-   3. Scroll progress bar, navbar shrink, back-to-top button
-   4. Reveal-on-scroll animations + animated counters
-   5. DYNAMIC: education grades built from data, with averages,
-      degree classification and sort toggle
-   6. DYNAMIC: projects built from data, with filter, live search
-      and a detail modal filled in on click
-   7. Skill bars generated from data, animated when visible
-   8. Contact form validation, character counter, opens email
-   9. Copy-to-clipboard buttons with toast feedback
-   ========================================================= */
-
 document.addEventListener("DOMContentLoaded", () => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
